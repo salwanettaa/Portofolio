@@ -23,15 +23,16 @@ const PROFESSIONAL_EXPERIENCES: ProfessionalExperience[] = [
     role: 'IT Security Intern',
     organization: 'PT Telekomunikasi Indonesia International (Telin)',
     duration: 'Sept 2026 - Dec 2026',
-    summary: 'Supported ISO 27001/27701 audit readiness, built internal React/Vite security dashboard prototypes, and tracked 64+ operational deliverables.',
+    summary: 'Supported ISO 27001/27701 audit readiness, built internal React/Vite security dashboard prototypes, and tracked 64+ operational deliverables (MAGENTA BUMN — Grade A, 90.7/100).',
     bullets: [
       'Compiled and reconciled ISO 27001 (ISMS) and ISO 27701 (PIMS) audit gap findings across multiple departmental Excel trackers, mapping findings to standard clauses, internal policies, designated PICs, and Statement of Applicability (SoA).',
       'Designed and developed interactive web dashboard mockups and prototypes using React and Vite (IT Security Dashboard & ISO Management Platform) to streamline audit tracking, evidence review, and posture visibility across BSSN IKAS compliance, VAPT remediation, and CSIRT readiness.',
       'Assisted the IT Security Manager in organizing, verifying, and tracking 64+ operational deliverables, remediation milestones, and bug closure tasks on Plane (internal issue tracker).',
-      'Documented ISO 27001/27701 control requirements, prepared verification matrices, compiled management review decks, and drafted technical knowledge guides for internal security workflows.'
+      'Documented ISO 27001/27701 control requirements, prepared verification matrices, compiled management review decks, and drafted technical knowledge guides for internal security workflows.',
+      'Completed the MAGENTA BUMN (Magang Generasi Bertalenta) internship program with a final evaluation of Grade A (Sangat Memuaskan — 90.7/100).'
     ],
     theme: 'pink',
-    technologies: ['ISO 27001 / 27701', 'BSSN IKAS', 'React & Vite', 'Plane', 'Excel Reconciliation']
+    technologies: ['MAGENTA BUMN (Grade A)', 'ISO 27001 / 27701', 'BSSN IKAS', 'React & Vite', 'Plane', 'Excel Reconciliation']
   },
   {
     id: 'resume-reviewer',
