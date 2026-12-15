@@ -29,7 +29,7 @@ export const projects: Project[] = [
     ],
     cybersecurityNote: 'Enforced multi-tenant PostgreSQL Row Level Security (RLS), anti-tampering triggers, and UU PDP privacy-by-design minimizing personal data collection.',
     image: 'campus-compass',
-    demoUrl: '',
+    demoUrl: 'https://campus-compass-snowy-chi.vercel.app/',
     githubUrl: 'https://github.com/salwanettaa/Campus-Compass',
     domains: ['web', 'cybersecurity'],
     images: [
