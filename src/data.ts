@@ -33,7 +33,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/salwanettaa/Campus-Compass',
     domains: ['web', 'cybersecurity'],
     images: [
-      '/images/projects/campus-compass/compass-flow.jpg'
+      '/images/projects/campus-compass/landing.jpg'
     ]
   },
   {
