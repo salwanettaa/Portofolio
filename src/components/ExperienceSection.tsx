@@ -6,11 +6,7 @@ import {
   ChevronLeft, 
   ChevronRight, 
   X, 
-  ShieldCheck, 
-  Terminal, 
-  Briefcase, 
-  Calendar, 
-  Award 
+  Briefcase
 } from 'lucide-react';
 
 interface ExperienceSectionProps {
@@ -82,20 +78,6 @@ export default function ExperienceSection({ onNavigate }: ExperienceSectionProps
       tagline: 'Coordinated administration for 5 career events with 250+ participants.',
       images: [
         '/images/activity/xpertalks.jpg'
-      ]
-    },
-    {
-      id: 'lead-resume',
-      role: 'Resume Reviewer Intern',
-      organization: 'President University (2025)',
-      duration: '2025',
-      bullets: [
-        'Reviewed and evaluated 300+ student resumes, providing structured feedback on content clarity, formatting, and role alignment to improve overall resume quality.'
-      ],
-      theme: 'green',
-      tagline: 'Reviewed and evaluated 300+ student resumes with structured feedback.',
-      images: [
-        '/images/activity/intern.jpg'
       ]
     },
     {
@@ -173,7 +155,7 @@ export default function ExperienceSection({ onNavigate }: ExperienceSectionProps
 
         {/* Quick title preview at the bottom left */}
         <div className="absolute bottom-2.5 left-2.5 right-2.5 pointer-events-none">
-          <span className="font-mono text-[8px] sm:text-[9.5px] font-black text-yellow-350 block mb-0.5 drop-shadow-sm truncate">
+          <span className="font-mono text-[8px] sm:text-[9.5px] font-black text-yellow-300 block mb-0.5 drop-shadow-sm truncate">
             {exp?.role}
           </span>
           <span className="font-sans text-[7.5px] sm:text-[8.5px] text-zinc-300 block truncate leading-none">
@@ -200,7 +182,7 @@ export default function ExperienceSection({ onNavigate }: ExperienceSectionProps
           glow: 'shadow-yellow-400/10 border-yellow-400/20 hover:border-yellow-400',
           text: 'text-yellow-400',
           bg: 'bg-yellow-400/10',
-          btn: 'bg-yellow-400 hover:bg-yellow-350 text-black',
+          btn: 'bg-yellow-400 hover:bg-yellow-300 text-black',
           badge: 'border-yellow-400/30 text-yellow-400 bg-yellow-400/5'
         };
       case 'purple':
@@ -225,7 +207,7 @@ export default function ExperienceSection({ onNavigate }: ExperienceSectionProps
 
   return (
     <section 
-      id="page-3"
+      id="page-5"
       className="snap-section relative bg-[#120b16] px-4 sm:px-6 py-12 flex flex-col justify-between overflow-y-auto text-zinc-100"
     >
       {/* Background decorations */}
@@ -236,7 +218,7 @@ export default function ExperienceSection({ onNavigate }: ExperienceSectionProps
       <div className="pt-12 sm:pt-14 max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto w-full flex items-center justify-between z-10">
         <div className="flex items-center gap-2 font-mono text-[10px] lg:text-[12px] text-[#fb588f] font-bold">
           <Sparkles className="w-3.5 h-3.5 text-[#fb588f]" />
-          <span>04 // EXPERIENCE &amp; LEADERSHIP</span>
+          <span>06 // LEADERSHIP</span>
         </div>
         <div className="hidden sm:block text-right font-mono text-[11px] lg:text-[13px] text-zinc-100 font-bold uppercase tracking-widest">
           PROFESSIONAL BACKGROUND
@@ -250,7 +232,7 @@ export default function ExperienceSection({ onNavigate }: ExperienceSectionProps
         <div className="mb-4 flex items-center justify-between gap-4">
           <div className="text-left">
             <h2 className="font-display font-black text-3xl sm:text-4.5xl lg:text-5xl xl:text-6xl text-[#facc15] tracking-tight rotate-[-1.5deg]">
-              Experience &amp; Leadership Activities
+              Leadership Activities
             </h2>
           </div>
           
@@ -274,7 +256,7 @@ export default function ExperienceSection({ onNavigate }: ExperienceSectionProps
         </div>
 
         <p className="text-white text-[14px] sm:text-[15.5px] lg:text-[17px] xl:text-[18.5px] font-semibold text-left mb-4 font-sans max-w-2xl lg:max-w-3xl leading-relaxed">
-          Swipe or scroll the cards below horizontally to explore my professional engagements. Click any card to load the secure logs and verify implementation details.
+          Swipe or scroll the cards below horizontally to explore my leadership engagements. Click any card to load the secure logs and verify implementation details.
         </p>
 
         {/* Swipeable Horizontal Cards Container */}
@@ -335,19 +317,19 @@ export default function ExperienceSection({ onNavigate }: ExperienceSectionProps
       {/* Slide Navigation Footer */}
       <div className="w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto z-10 border-t border-zinc-800 pt-4">
         <div className="flex justify-between items-center text-zinc-100 font-mono text-[11.5px] lg:text-[13px] font-bold">
-          <div className="uppercase tracking-widest text-[#facc15] font-black">PROFESSIONAL TIMELINE</div>
+          <div className="uppercase tracking-widest text-[#facc15] font-black">LEADERSHIP TIMELINE</div>
           <div className="flex gap-4">
             <button 
-              onClick={() => onNavigate(2)} 
+              onClick={() => onNavigate(4)} 
               className="hover:text-white transition-colors cursor-pointer py-1 block pr-2"
             >
               PREVIOUS
             </button>
             <button 
-              onClick={() => onNavigate(4)} 
+              onClick={() => onNavigate(6)} 
               className="flex items-center gap-1 hover:text-white transition-colors py-1 cursor-pointer pr-4 text-pink-400 font-bold"
             >
-              <span>NEXT (EDUCATION)</span>
+              <span>NEXT (CONTACT)</span>
               <ArrowDown className="w-3 h-3 animate-bounce" />
             </button>
           </div>

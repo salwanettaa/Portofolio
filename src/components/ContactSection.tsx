@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { Mail, Linkedin, Github, Terminal, ArrowUp, FileText } from 'lucide-react';
 
 interface ContactSectionProps {
@@ -8,7 +7,7 @@ interface ContactSectionProps {
 export default function ContactSection({ onNavigate }: ContactSectionProps) {
   return (
     <section 
-      id="page-5"
+      id="page-6"
       className="snap-section relative bg-[#120b16] px-6 py-12 flex flex-col justify-between overflow-y-auto text-zinc-100"
     >
       {/* Background radial soft lights */}
@@ -16,13 +15,13 @@ export default function ContactSection({ onNavigate }: ContactSectionProps) {
         CONNECT
       </div>
       <div className="absolute inset-0 opacity-[0.015] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#ec4899 1.2px, transparent 1.2px)', backgroundSize: '30px 30px' }} />
-      <div className="absolute bottom-12/4 right-12/4 w-80 h-80 bg-pink-500/5 rounded-full filter blur-3xl pointer-events-none" />
+      <div className="absolute bottom-12 right-12 w-80 h-80 bg-pink-500/5 rounded-full filter blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="pt-12 sm:pt-14 max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto w-full flex items-center justify-between z-10">
         <div className="flex items-center gap-2 font-mono text-[10px] lg:text-[12px] text-[#fb588f] font-bold">
           <Terminal className="w-3.5 h-3.5 text-[#fb588f]" />
-          <span>06 // CONTACT PORTAL</span>
+          <span>07 // CONTACT PORTAL</span>
         </div>
         <div className="hidden sm:block text-right font-mono text-[11px] lg:text-[13px] text-zinc-100 font-bold">
           AVAILABLE FOR OPPORTUNITIES
@@ -41,7 +40,8 @@ export default function ContactSection({ onNavigate }: ContactSectionProps) {
             Let&apos;s Collaborate
           </h3>
           <p className="text-zinc-200 text-[14px] sm:text-[15.5px] lg:text-[17px] xl:text-[18.5px] font-sans leading-relaxed mb-6 font-semibold">
-I am driven by practical problem-solving and always excited to join technical environments that challenge my skills. If you are looking for a dedicated team player to build secure web architectures or discuss, feel free to drop a message!          </p>
+            I am driven by practical problem-solving and always excited to join technical environments that challenge my skills. If you are looking for a dedicated team player to build secure web architectures or collaborate on technical projects, feel free to drop a message!
+          </p>
 
           <div className="bg-black/25 rounded-2xl border-2 border-[#120b16] p-4.5 font-mono text-[13px] lg:text-[14.5px] text-zinc-100 font-bold space-y-2.5">
             <div className="flex items-center gap-2.5">
@@ -138,14 +138,14 @@ I am driven by practical problem-solving and always excited to join technical en
           <div className="uppercase tracking-widest text-[#84cc16]">CONTACT DIRECTORY</div>
           <div className="flex gap-4">
             <button 
-              onClick={() => onNavigate(4)} 
+              onClick={() => onNavigate(5)}
               className="hover:text-white text-zinc-400 transition-colors cursor-pointer py-1 block pr-2"
             >
               PREVIOUS
             </button>
             <button 
               onClick={() => onNavigate(0)} 
-              className="flex items-center gap-1 hover:text-white text-zinc-450 transition-colors py-1 cursor-pointer pr-4 uppercase text-yellow-405 text-yellow-400 font-bold"
+              className="flex items-center gap-1 hover:text-white transition-colors py-1 cursor-pointer pr-4 uppercase text-yellow-400 font-bold"
             >
               <span>BACK TO COVER</span>
               <ArrowUp className="w-3 h-3 text-yellow-400" />

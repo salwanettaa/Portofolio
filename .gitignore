@@ -6,3 +6,4 @@ coverage/
 *.log
 .env*
 !.env.example
+PORTFOLIO_CONTENT_GUIDE.md

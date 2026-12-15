@@ -10,7 +10,6 @@ import {
   Layers, 
   Sparkles,
   ArrowDown,
-  Fingerprint,
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
@@ -93,7 +92,10 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
       } else if (selectedCaseCategory === 'stego') {
         matchesCategory = cs.category === 'Steganography & Cryptanalysis' || cs.category === 'Steganography & File Carving';
       } else if (selectedCaseCategory === 'forensics') {
-        matchesCategory = cs.category === 'Windows Host Forensics & DFIR' || cs.category === 'Forensic Signal Processing';
+        matchesCategory =
+          cs.category === 'Network Forensics & DFIR' ||
+          cs.category === 'Windows Host Forensics & DFIR' ||
+          cs.category === 'Forensic Signal Processing';
       }
       
       return matchesSearch && matchesCategory;
@@ -162,7 +164,7 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
 
   return (
     <section 
-      id="page-1"
+      id="page-2"
       className="snap-section relative bg-[#120b16] px-4 sm:px-6 py-12 flex flex-col justify-between overflow-y-auto text-zinc-100"
     >
       {/* Background glowing layer */}
@@ -173,7 +175,7 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
         <div className="flex items-center gap-2">
           <Terminal className="w-4 h-4 text-[#fb588f]" />
           <span className="font-mono text-[10px] lg:text-[12px] font-bold uppercase tracking-widest text-[#fb588f]">
-            02 // REPOSITORIES &amp; PROJECTS PORTFOLIO
+            03 // REPOSITORIES &amp; PROJECTS PORTFOLIO
           </span>
         </div>
         <div className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] lg:text-[13px] text-zinc-100 uppercase font-bold tracking-widest">
@@ -501,13 +503,13 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
           <div className="uppercase tracking-widest text-[#84cc16] font-bold">PROJECT PORTFOLIO</div>
           <div className="flex gap-4">
             <button 
-              onClick={() => onNavigate(0)} 
+              onClick={() => onNavigate(1)}
               className="hover:text-white transition-colors cursor-pointer py-1 block pr-2"
             >
               PREVIOUS
             </button>
             <button 
-              onClick={() => onNavigate(2)} 
+              onClick={() => onNavigate(3)}
               className="flex items-center gap-1 hover:text-white transition-colors py-1 cursor-pointer pr-4 text-pink-400 font-bold"
             >
               <span>NEXT (SKILLS)</span>
@@ -624,27 +626,33 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
                   </div>
 
                   {/* Highlighted TARGET LINK Callouts */}
-                  <div className="grid grid-cols-2 gap-3 mt-auto">
-                    <a 
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-center gap-1.5 font-mono text-[9px] font-black text-white bg-zinc-900 border border-zinc-800 hover:border-[#fb588f]/50 py-2.5 rounded-xl transition-all font-semibold"
-                    >
-                      <Github className="w-3.5 h-3.5 text-[#fb588f]" />
-                      <span>SOURCE CODE</span>
-                    </a>
+                  {(selectedProject.githubUrl || selectedProject.demoUrl) && (
+                    <div className="grid grid-cols-2 gap-3 mt-auto">
+                      {selectedProject.githubUrl && (
+                        <a 
+                          href={selectedProject.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`${selectedProject.demoUrl ? '' : 'col-span-2 '}flex items-center justify-center gap-1.5 font-mono text-[9px] font-black text-white bg-zinc-900 border border-zinc-800 hover:border-[#fb588f]/50 py-2.5 rounded-xl transition-all font-semibold`}
+                        >
+                          <Github className="w-3.5 h-3.5 text-[#fb588f]" />
+                          <span>SOURCE CODE</span>
+                        </a>
+                      )}
 
-                    <a 
-                      href={selectedProject.demoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-center gap-1.5 font-mono text-[9px] font-black text-black bg-yellow-400 hover:bg-yellow-350 py-2.5 rounded-xl transition-all shadow-sm font-semibold"
-                    >
-                      <span>LIVE DEMO</span>
-                      <ExternalLink className="w-3 h-3 text-black" />
-                    </a>
-                  </div>
+                      {selectedProject.demoUrl && (
+                        <a 
+                          href={selectedProject.demoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`${selectedProject.githubUrl ? '' : 'col-span-2 '}flex items-center justify-center gap-1.5 font-mono text-[9px] font-black text-black bg-yellow-400 hover:bg-yellow-300 py-2.5 rounded-xl transition-all shadow-sm font-semibold`}
+                        >
+                          <span>LIVE DEMO</span>
+                          <ExternalLink className="w-3 h-3 text-black" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Right col: Content implementation, features, security implementations, and specs */}

@@ -10,64 +10,70 @@ export default function SkillsSection({ onNavigate }: SkillsSectionProps) {
 
   const webHardSkills = [
     'JavaScript (ES6+)',
-    'React',
+    'TypeScript',
+    'React (18/19)',
+    'Next.js',
+    'Vite',
+    'Node.js & Express.js',
+    'PHP',
     'Flutter (Dart)',
-    'Express.js',
-    'Node.js',
-    'SQL & NoSQL',
+    'PostgreSQL (Supabase RLS)',
+    'MySQL & MongoDB',
     'Firebase Cloud Firestore',
-    'Web Architecture',
-    'Server-Side Internet Programming',
+    'Tailwind CSS',
+    'RESTful APIs & WebSockets',
     'HTML5 & CSS3'
   ];
 
   const securityHardSkills = [
-    'IT Governance & Audit',
-    'Security Risk Management',
-    'NIST CSF Mapping',
-    'Compliance Risk Scoring',
+    'ISO/IEC 27001 (ISMS)',
+    'ISO/IEC 27701 (PIMS)',
+    'UU PDP Privacy-by-Design',
+    'BSSN IKAS & SoA Mapping',
+    'NIST CSF & Risk Scoring',
     'OWASP Top 10 Audits',
+    'JWT & RBAC Access Control',
     'Input Validation & Sanitization',
-    'Secure Token Management',
-    'Rate Limiting implementation',
-    'Digital Forensics',
-    'Cryptography & Data Security',
+    'Network Forensics (PCAP)',
+    'MITRE ATT&CK Mapping',
+    'Digital Forensics & DFIR',
     'Host Artifact Restoration',
     'File Carving Architecture',
-    'Computer Networks & NetSec',
-    'Cyber Security Fundamentals'
+    'Cryptography & RF Security'
   ];
 
-  const toolsAndApps = [
-    { name: 'Git', type: 'Version Control', category: 'dev' },
-    { name: 'GitHub', type: 'Collaborative Dev', category: 'dev' },
-    { name: 'Postman', type: 'API Testing', category: 'dev' },
-    { name: 'Visual Studio Code', type: 'Code Editor', category: 'dev' },
-    { name: 'Burp Suite', type: 'Sec Testing', category: 'security' },
-    { name: 'OWASP ZAP', type: 'Vulnerability Scan', category: 'security' },
-    { name: 'Nmap', type: 'Network Scanner', category: 'security' },
-    { name: 'Wireshark', type: 'Packet Analyzer', category: 'security' },
-    { name: 'Autopsy', type: 'Digital Forensics', category: 'security' },
-    { name: 'URH', type: 'Wireless & RF Hacking', category: 'security' },
-    { name: 'FTK Imager', type: 'Disk Imaging', category: 'forensics' },
-    { name: 'MFTECmd.exe', type: 'MFT Log Parser', category: 'forensics' },
-    { name: 'Timeline Explorer', type: 'Forensic Viewer', category: 'forensics' },
+  const toolsAndApps: { name: string; type: string; categories: ('dev' | 'security' | 'forensics')[] }[] = [
+    { name: 'Git & GitHub', type: 'Version Control', categories: ['dev'] },
+    { name: 'Postman', type: 'API Testing', categories: ['dev'] },
+    { name: 'Plane', type: 'Deliverable Tracking', categories: ['dev'] },
+    { name: 'Jira Kanban', type: 'Agile Sprint Mgmt', categories: ['dev'] },
+    { name: 'Microsoft Excel', type: 'Data Reconciliation', categories: ['dev'] },
+    { name: 'Visual Studio Code', type: 'Code Editor', categories: ['dev'] },
+    { name: 'Burp Suite', type: 'Sec Testing', categories: ['security'] },
+    { name: 'OWASP ZAP', type: 'Vulnerability Scan', categories: ['security'] },
+    { name: 'Nmap', type: 'Network Scanner', categories: ['security'] },
+    { name: 'RTL-SDR & URH', type: 'RF Signal Analysis', categories: ['security'] },
+    { name: 'Wireshark', type: 'Packet Forensics', categories: ['security', 'forensics'] },
+    { name: 'Autopsy', type: 'Digital Forensics', categories: ['security', 'forensics'] },
+    { name: 'FTK Imager', type: 'Disk Imaging', categories: ['forensics'] },
+    { name: 'MFTECmd.exe', type: 'MFT Log Parser', categories: ['forensics'] },
+    { name: 'Timeline Explorer', type: 'Forensic Viewer', categories: ['forensics'] },
   ];
 
   const softSkills = [
-    { title: 'Security-First Mindset', desc: 'Prioritizing risk assessment and safe code conventions in every digital product.' },
-    { title: 'Analytical Problem Solving', desc: 'Deconstructing complex performance issues and zero-day threats logically.' },
-    { title: 'Compliance & Governance', desc: 'Mapping systems to NIST CSF frameworks and security risk mappings.' },
-    { title: 'Effective Communication', desc: 'Translating technical audits and risks into clear, actionable development strategies.' },
+    { title: 'Security-First Mindset', desc: 'Prioritizing risk assessment, privacy-by-design, and safe code conventions in every digital product.' },
+    { title: 'Analytical Problem Solving', desc: 'Deconstructing complex system issues, audit discrepancies, and incident timelines logically.' },
+    { title: 'Compliance & Governance', desc: 'Reconciling multi-tracker evidence and mapping systems to ISO 27001/27701 and NIST CSF controls.' },
+    { title: 'Structured Coordination', desc: 'Leading sprint delivery and translating technical audits into clear documentation and team workflows.' },
   ];
 
   const filteredTools = activeToolCategory === 'all' 
     ? toolsAndApps 
-    : toolsAndApps.filter(t => t.category === activeToolCategory);
+    : toolsAndApps.filter(t => t.categories.includes(activeToolCategory));
 
   return (
     <section 
-      id="page-2"
+      id="page-3"
       className="snap-section relative bg-[#120b16] px-4 sm:px-6 py-12 flex flex-col justify-between overflow-y-auto text-zinc-100"
     >
       {/* Background soft lighting blobs */}
@@ -78,7 +84,7 @@ export default function SkillsSection({ onNavigate }: SkillsSectionProps) {
       <div className="pt-12 sm:pt-14 max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto w-full flex items-center justify-between z-10">
         <div className="flex items-center gap-2 font-mono text-[10px] lg:text-[12px] text-[#fb588f] font-bold">
           <Terminal className="w-3.5 h-3.5 text-[#fb588f]" />
-          <span>03 // SKILLS ARCHITECTURE &amp; TOOLS VALIDATION</span>
+          <span>04 // SKILLS ARCHITECTURE &amp; TOOLS VALIDATION</span>
         </div>
         <div className="hidden sm:block text-right font-mono text-[11px] lg:text-[13px] text-zinc-100 font-bold uppercase tracking-widest">
           PROFESSIONAL CAPABILITIES
@@ -245,16 +251,16 @@ export default function SkillsSection({ onNavigate }: SkillsSectionProps) {
           <div className="uppercase tracking-widest text-emerald-400 font-bold">SKILLS ARCHITECTURE</div>
           <div className="flex gap-4">
             <button 
-              onClick={() => onNavigate(1)} 
+              onClick={() => onNavigate(2)}
               className="hover:text-white transition-colors cursor-pointer py-1 block pr-2"
             >
               PREVIOUS
             </button>
             <button 
-              onClick={() => onNavigate(3)} 
+              onClick={() => onNavigate(4)}
               className="flex items-center gap-1 hover:text-white transition-colors py-1 cursor-pointer pr-4 text-yellow-400 font-bold"
             >
-              <span>NEXT (EXPERIENCE)</span>
+              <span>NEXT (EDUCATION)</span>
               <ArrowDown className="w-3 h-3 animate-bounce" />
             </button>
           </div>

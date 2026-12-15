@@ -27,27 +27,17 @@ export interface EducationItem {
   themeColor: string; // e.g. pink, blue, yellow, teal
 }
 
-export interface SkillCategory {
+export interface CertificationItem {
   id: string;
   title: string;
-  iconName: string;
-  description: string;
-  colorScheme: {
-    bg: string;
-    border: string;
-    badgeBg: string;
-    badgeText: string;
-    accent: string;
-  };
-  skills: { name: string; level: number; info?: string }[];
-}
-
-export interface LeadershipItem {
-  id: string;
-  role: string;
-  organization: string;
+  source: string;
   duration: string;
-  bullets: string[];
+  subtitle?: string;
+  cardTitle: string;
+  cardSubtitle: string;
+  accent: 'emerald' | 'pink';
+  highlights: string[];
+  extraInfo?: string;
   images?: string[];
 }
 

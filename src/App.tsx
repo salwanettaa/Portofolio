@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import SkillsSection from './components/SkillsSection';
+import ProfessionalExperienceSection from './components/ProfessionalExperienceSection';
 import CredentialsSection from './components/CredentialsSection';
 import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
@@ -45,7 +46,7 @@ export default function App() {
     const observer = new IntersectionObserver(handleIntersection, observerOptions);
 
     // Observe each section element
-    const sections = ['page-0', 'page-1', 'page-2', 'page-3', 'page-4', 'page-5'];
+    const sections = ['page-0', 'page-1', 'page-2', 'page-3', 'page-4', 'page-5', 'page-6'];
     sections.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -61,16 +62,17 @@ export default function App() {
       {/* Dynamic Sticky Header & Dots navigation indicators */}
       <Navbar activeSection={activeSection} onNavigate={navigateToSection} />
 
-      {/* Snap Scroll Container holding all 6 pages vertically */}
+      {/* Snap Scroll Container holding all 7 pages vertically */}
       <div 
         ref={containerRef}
         className="snap-container w-full h-full"
       >
         <HeroSection onNavigate={navigateToSection} />
+        <ProfessionalExperienceSection onNavigate={navigateToSection} />
         <ProjectsSection onNavigate={navigateToSection} />
         <SkillsSection onNavigate={navigateToSection} />
-        <ExperienceSection onNavigate={navigateToSection} />
         <CredentialsSection onNavigate={navigateToSection} />
+        <ExperienceSection onNavigate={navigateToSection} />
         <ContactSection onNavigate={navigateToSection} />
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Terminal, Award, GraduationCap, ArrowDown, Calendar, Star, X, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
-import { educationHistory } from '../data';
+import { Award, GraduationCap, ArrowDown, Calendar, Star, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { certifications, educationHistory } from '../data';
 
 interface CredentialsSectionProps {
   onNavigate: (index: number) => void;
@@ -18,6 +18,21 @@ interface DetailModalState {
   extraInfo?: string;
   images?: string[];
 }
+
+const certificationAccentStyles = {
+  emerald: {
+    text: 'text-emerald-400',
+    hoverText: 'group-hover:text-emerald-400',
+    border: 'hover:border-emerald-400/50',
+    shadow: 'hover:shadow-emerald-400/5'
+  },
+  pink: {
+    text: 'text-pink-400',
+    hoverText: 'group-hover:text-pink-400',
+    border: 'hover:border-pink-400/50',
+    shadow: 'hover:shadow-pink-400/5'
+  }
+};
 
 export default function CredentialsSection({ onNavigate }: CredentialsSectionProps) {
   const [modal, setModal] = useState<DetailModalState>({
@@ -44,29 +59,18 @@ export default function CredentialsSection({ onNavigate }: CredentialsSectionPro
     });
   };
 
-  const handleOpenKada = () => {
+  const handleOpenCertification = (certification: typeof certifications[0]) => {
     setCurrentImgIndex(0);
     setModal({
       isOpen: true,
       type: 'certification',
-      title: 'Korea-ASEAN Digital Academy (Batch 2 Graduate)',
-      source: 'Organized by NIPA, Ministry of Science and ICT Korea, and Komdigi Indonesia',
-      duration: 'Completed: Nov 2025',
-      subtitle: '250 Hours Intensive',
-      highlights: [
-        'Program Framework: Supported by the Government of the Republic of Korea through the ASEAN-Korea Cooperation Fund (AKCF) as part of the Korea-ASEAN Digital Innovation Flagship (KADIF).',
-        'Backend & Web Engineering: Web Development (Basics & Advanced), Backend Development, and DevOps & CI/CD pipelines.',
-        'Data & Cloud Architecture: Cloud Services Utilization and Basis of Data Analysis.',
-        'Security & Design Foundations: AI Ethics and Data Security, along with UI/UX Design Basics.',
-        'Practical Capstone: Collaborative Team Projects executing end-to-end agile software development cycles.'
-      ],
-      extraInfo: 'KADIF Initiative - 250 Hours of Intensive International Training.',
-      images: [
-        '/images/education/images4.jpg',
-        '/images/education/images3.jpg',
-        '/images/education/images1.jpg',
-        '/images/education/images2.png'
-      ]
+      title: certification.title,
+      source: certification.source,
+      duration: certification.duration,
+      subtitle: certification.subtitle,
+      highlights: certification.highlights,
+      extraInfo: certification.extraInfo,
+      images: certification.images
     });
   };
 
@@ -147,26 +151,31 @@ export default function CredentialsSection({ onNavigate }: CredentialsSectionPro
               </h3>
             </div>
 
-            {/* KADA Certificate Card */}
-            <button
-              onClick={handleOpenKada}
-              className="w-full text-left bg-[#1b0c1c]/80 border border-zinc-800 hover:border-emerald-400/50 hover:bg-[#1b0c1c] rounded-2xl p-5 transition-all group flex justify-between items-center cursor-pointer shadow-sm hover:shadow-emerald-400/5"
-            >
-              <div>
-                <span className="font-mono text-[10px] text-emerald-400 font-bold uppercase tracking-wider block mb-1">
-                  Completed: November 2025
-                </span>
-                <h4 className="font-display font-black text-white text-[15px] sm:text-[17px] group-hover:text-emerald-400 transition-colors">
-                  Korea-ASEAN Digital Academy
-                </h4>
-                <span className="font-sans text-xs text-zinc-400 mt-1 block">
-                  Batch 2 Graduate (250 Hours)
-                </span>
-              </div>
-              <div className="text-zinc-500 group-hover:text-emerald-400 transition-colors pl-4 text-xs font-mono font-bold shrink-0 uppercase tracking-widest hidden xs:block">
-                View Detail &rarr;
-              </div>
-            </button>
+            {certifications.map((certification) => {
+              const accent = certificationAccentStyles[certification.accent];
+              return (
+                <button
+                  key={certification.id}
+                  onClick={() => handleOpenCertification(certification)}
+                  className={`w-full text-left bg-[#1b0c1c]/80 border border-zinc-800 ${accent.border} hover:bg-[#1b0c1c] rounded-2xl p-5 transition-all group flex justify-between items-center cursor-pointer shadow-sm ${accent.shadow}`}
+                >
+                  <div>
+                    <span className={`font-mono text-[10px] ${accent.text} font-bold uppercase tracking-wider block mb-1`}>
+                      {certification.duration}
+                    </span>
+                    <h4 className={`font-display font-black text-white text-[15px] sm:text-[17px] ${accent.hoverText} transition-colors`}>
+                      {certification.cardTitle}
+                    </h4>
+                    <span className="font-sans text-xs text-zinc-400 mt-1 block">
+                      {certification.cardSubtitle}
+                    </span>
+                  </div>
+                  <div className={`text-zinc-500 ${accent.hoverText} transition-colors pl-4 text-xs font-mono font-bold shrink-0 uppercase tracking-widest hidden xs:block`}>
+                    View Detail &rarr;
+                  </div>
+                </button>
+              );
+            })}
 
           </div>
 
@@ -315,7 +324,7 @@ export default function CredentialsSection({ onNavigate }: CredentialsSectionPro
           <div className="uppercase tracking-widest text-[#84cc16] font-bold">EDUCATION &amp; CERTIFICATIONS</div>
           <div className="flex gap-4">
             <button 
-              onClick={() => onNavigate(3)} 
+              onClick={() => onNavigate(3)}
               className="hover:text-white transition-colors cursor-pointer py-1 block pr-2"
             >
               PREVIOUS
@@ -324,7 +333,7 @@ export default function CredentialsSection({ onNavigate }: CredentialsSectionPro
               onClick={() => onNavigate(5)} 
               className="flex items-center gap-1 hover:text-white transition-colors py-1 cursor-pointer pr-4 text-yellow-400 font-bold"
             >
-              <span>NEXT (CONTACT)</span>
+              <span>NEXT (LEADERSHIP)</span>
               <ArrowDown className="w-3 h-3 animate-bounce" />
             </button>
           </div>

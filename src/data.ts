@@ -1,6 +1,41 @@
-import { Project, EducationItem, SkillCategory, LeadershipItem, CaseStudy } from './types';
+import { Project, EducationItem, CaseStudy, CertificationItem } from './types';
 
 export const projects: Project[] = [
+  {
+    id: 'campus-compass',
+    name: 'Campus Compass',
+    category: 'STACK 2026 by GDGoC ITB — Semifinalist (Rank 163 / 3,000+)',
+    role: 'Team Leader & Knowledge Hub / Data Lead',
+    purposeHook: 'Built as a competition product for STACK 2026 by GDGoC ITB (Case 1: Smarter Campus and Learning), advancing out of 3,000+ participants into the Semifinal round (680+ semifinalists) at Rank #163. A multi-tenant student adaptation and community knowledge platform centralizing fragmented campus guides, peer Q&A, and source-grounded guidance with UU PDP privacy-by-design.',
+    bullets: [
+      'Team Leadership & Product Scoping: Led a 4-member team (Nanti Makan Sushi) from product specification and a 68-student user research survey through architecture design and delivery for STACK 2026 by GDGoC ITB (Rank #163 out of 3,000+ participants; Top 680+ Semifinalists).',
+      'Multi-Tenant Database & Privacy Architecture: Designed and provisioned a 13-table Supabase PostgreSQL schema enforcing Row Level Security (RLS) tenant isolation, anti-tampering triggers, anonymous masking views, and UU PDP data minimization.',
+      'Knowledge Hub & Automated Ingestion Pipeline: Built the end-to-end Knowledge Hub module (program scope switcher, 6 guide categories, Markdown rendering, DB-synced bookmarks, 180-day freshness tracking) and engineered sync-sources.mjs to ingest and sanitize 16 official UGM guides from WordPress REST APIs into curated JSON and SQL seeds.',
+      'AI Navigator Preview & Journey Tracking: Implemented the interactive AI Navigator preview (?q= topic handoff and clickable Knowledge Hub source cards) alongside Supabase-backed My Journey adaptation checklists and task boards.'
+    ],
+    features: [
+      'Multi-Tenant Knowledge Hub (My Program, General & Cross-Program Scoping)',
+      'Config-Driven Official Guide Ingestion & Sanitization Pipeline (sync-sources.mjs)',
+      'Integrated My Journey Adaptation Checklist, Personal Notes & My Tasks Board',
+      'Interactive AI Navigator Preview (?q= Topic Handoff & Verified Source Cards)'
+    ],
+    securityImplementation: [
+      'Enforced strict tenant isolation across 13 PostgreSQL tables via Supabase Row Level Security (RLS) policies and hardening patches.',
+      'Applied UU PDP Privacy-by-Design: intentionally avoided collecting student IDs (NIM), national IDs (NIK), or phone numbers, using pseudonymous display names and PII guards.',
+      'Implemented anti-tampering database triggers and masked views (v_posts, v_comments) for anonymous community interactions.'
+    ],
+    techStack: [
+      'Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Supabase', 'PostgreSQL (RLS)', 'Zod'
+    ],
+    cybersecurityNote: 'Enforced multi-tenant PostgreSQL Row Level Security (RLS), anti-tampering triggers, and UU PDP privacy-by-design minimizing personal data collection.',
+    image: 'campus-compass',
+    demoUrl: '',
+    githubUrl: 'https://github.com/salwanettaa/Campus-Compass',
+    domains: ['web', 'cybersecurity'],
+    images: [
+      '/images/projects/campus-compass/compass-flow.jpg'
+    ]
+  },
   {
     id: 'doorlock',
     name: 'Anti-Replay Attack Smart Door Lock',
@@ -57,7 +92,7 @@ export const projects: Project[] = [
     'Secured data persistence layer and RESTful endpoints using token-based session management and environment variable isolation.'
   ],
   techStack: [
-    'React 18', 'Vite', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'shadcn/ui', 'Tiptap'
+    'React 18', 'Vite', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Helmet.js', 'Tailwind CSS', 'shadcn/ui', 'Tiptap', 'Postman'
   ],
   cybersecurityNote: 'Secured administrative endpoints and work log submissions using JWT token verification and client-side sanitization to prevent XSS payloads in user-generated content.',
   image: 'nebwork',
@@ -140,12 +175,12 @@ export const projects: Project[] = [
     images: [
       '/images/projects/biometric/image (1).png',
       '/images/projects/biometric/image (2).png',
-      '/images/projects/biometric/image (3).png'
+      '/images/projects/biometric/image (5).png'
     ]
   },
   {
     id: 'srm-audit',
-    name: 'Full-Stack GRC Platform',
+    name: 'SRM-Audit — Full-Stack GRC Platform',
     category: 'Governance, Risk, and Compliance (GRC) Platform',
     role: 'Lead Full-Stack Developer & GRC Engineer',
     purposeHook: 'Build a full-stack GRC platform implementing the NIST Cybersecurity Framework (36 controls) and a direct OWASP Top 10 vulnerability bridge.',
@@ -181,13 +216,13 @@ export const educationHistory: EducationItem[] = [
   {
     id: 'presuniv',
     source: 'President University',
-    duration: '2024 - Present',
-    degree: 'Undergraduate Information Technology',
+    duration: 'Sep 2024 - Present',
+    degree: 'Undergraduate Information Technology (Cyber Security)',
     gpa: '3.87 / 4.00',
     highlights: [
-      'Maintained a strong academic standing with a current cumulative GPA of 3.87.',
-      'Significantly expanded core IT competencies through extensive practical application and hand-on end-to-end software engineering projects.',
-      'Actively demonstrated leadership and structured coordination skills across major campus events, professional exhibitions, and organizational frameworks.'
+      'Maintained strong academic standing with a cumulative GPA of 3.87 / 4.00 across 96 completed credits (Semesters 1–6).',
+      'Expanded core IT and cybersecurity competencies through hands-on full-stack software engineering, GRC automation, and digital forensics projects.',
+      'Served as Secretary 2 for Mahasiswa Penggerak and actively contributed to campus organizations, career expos, and cross-functional events.'
     ],
     themeColor: 'pink'
   },
@@ -206,71 +241,80 @@ export const educationHistory: EducationItem[] = [
   }
 ];
 
-export const skillCategories: SkillCategory[] = [
+export const certifications: CertificationItem[] = [
   {
-    id: 'web-mobile',
-    title: 'Web & Mobile Development',
-    iconName: 'CodeXml',
-    description: 'Developing highly interactive, production-ready interfaces paired with rugged, performant backend engines.',
-    colorScheme: {
-      bg: 'bg-rose-50/50',
-      border: 'border-rose-100',
-      badgeBg: 'bg-rose-100/70',
-      badgeText: 'text-rose-700',
-      accent: 'fill-rose-500 stroke-rose-500'
-    },
-    skills: [
-      { name: 'React / Next.js', level: 95, info: 'Advanced component composition, Custom Hooks, State Engine design.' },
-      { name: 'TypeScript', level: 90, info: 'Strict typing structures, Generics, module decoupling.' },
-      { name: 'Node.js & Express', level: 85, info: 'RESTful API architectures, JWT authorization, rate-limiting.' },
-      { name: 'Tailwind CSS', level: 95, info: 'Responsive spacing ratios, grid alignments, micro-theme configurations.' },
-      { name: 'JavaScript (ES6+)', level: 95, info: 'Asynchronous event queues, DOM APIs, memory cleanup habits.' }
+    id: 'kada-batch-2',
+    title: 'Korea-ASEAN Digital Academy (Batch 2 Graduate)',
+    source: 'Organized by NIPA, Ministry of Science and ICT Korea, and Komdigi Indonesia',
+    duration: 'Completed: Nov 2025',
+    subtitle: '250 Hours Intensive',
+    cardTitle: 'Korea-ASEAN Digital Academy',
+    cardSubtitle: 'Batch 2 Graduate (250 Hours)',
+    accent: 'emerald',
+    highlights: [
+      'Program Framework: Supported by the Government of the Republic of Korea through the ASEAN-Korea Cooperation Fund (AKCF) as part of the Korea-ASEAN Digital Innovation Flagship (KADIF).',
+      'Backend & Web Engineering: Web Development (Basics & Advanced), Backend Development, and DevOps & CI/CD pipelines.',
+      'Data & Cloud Architecture: Cloud Services Utilization and Basis of Data Analysis.',
+      'Security & Design Foundations: AI Ethics and Data Security, along with UI/UX Design Basics.',
+      'Practical Capstone: Collaborative Team Projects executing end-to-end agile software development cycles.'
+    ],
+    extraInfo: 'KADIF Initiative - 250 Hours of Intensive International Training.',
+    images: [
+      '/images/education/images4.jpg',
+      '/images/education/images3.jpg',
+      '/images/education/images1.jpg',
+      '/images/education/images2.png'
     ]
   },
   {
-    id: 'app-security',
-    title: 'Application Security & Audit',
-    iconName: 'ShieldAlert',
-    description: 'Auditing codebases, formulating threat matrices, and hardcoding defenses against real-world vulnerabilities.',
-    colorScheme: {
-      bg: 'bg-amber-50/50',
-      border: 'border-[#F8D27C]/40',
-      badgeBg: 'bg-[#FDF1D3]',
-      badgeText: 'text-[#B45309]',
-      accent: 'fill-amber-500 stroke-amber-500'
-    },
-    skills: [
-      { name: 'OWASP Top 10 Auditing', level: 90, info: 'Mitigating SQLi, XSS, SSRF, IDOR, and broken access controls.' },
-      { name: 'Threat Modeling & Risk Calc', level: 85, info: 'Building STRIDE vectors and scoring risk maps for cloud portfolios.' },
-      { name: 'Secure API Gateways', level: 85, info: 'Hardening token validation, CORS configurations, rate limits.' },
-      { name: 'Source Code Auditing', level: 80, info: 'Static analysis, manual security inspection, code-dependency audit.' },
-      { name: 'Web Cryptography', level: 80, info: 'Salting structures, AES payload encryption, hashing methodologies.' }
-    ]
-  },
-  {
-    id: 'db-cloud',
-    title: 'Database & Cloud Systems',
-    iconName: 'Database',
-    description: 'Engineering highly durable relational databases and containerized pipelines to secure modern application runs.',
-    colorScheme: {
-      bg: 'bg-emerald-50/50',
-      border: 'border-emerald-100',
-      badgeBg: 'bg-emerald-100/70',
-      badgeText: 'text-emerald-700',
-      accent: 'fill-emerald-500 stroke-emerald-500'
-    },
-    skills: [
-      { name: 'Postgres & SQLite', level: 88, info: 'Index optimization, foreign key constraints, connection pools.' },
-      { name: 'REST & GraphQL APIs', level: 90, info: 'Declarative schemas, payload validation, quick dispatch.' },
-      { name: 'Docker Containers', level: 80, info: 'Multi-stage dockerfiles, image optimization, local networking.' },
-      { name: 'Firebase & Firestore', level: 85, info: 'Real-time sync, Firestore Security Rules configuration.' },
-      { name: 'Git & Secure CI/CD', level: 88, info: 'Branch protections, automated lint checking, secret isolation.' }
+    id: 'kisia-smt',
+    title: 'Security Manpower Training (SMT) Program',
+    source: 'Korea Information Security Industry Association (KISIA), NSHC, and INKOR',
+    duration: 'Aug 2026 (30 Hours)',
+    subtitle: '30 Hours Intensive',
+    cardTitle: 'KISIA Security Manpower Training',
+    cardSubtitle: 'SMTP 2026 Online Training (30 Hours)',
+    accent: 'pink',
+    highlights: [
+      'Completed a 30-hour intensive, industry-focused cybersecurity training initiative (Aug 1 – Aug 31, 2026) organized by KISIA, NSHC, and INKOR.',
+      'Completed expert-led lectures covering practical cybersecurity concepts and current industry practices.',
+      'Applied the training curriculum through hands-on practical labs designed to develop technical competencies.',
+      'Gained practical insights into cybersecurity operations and security-focused problem solving.'
+    ],
+    extraInfo: 'KISIA Security Manpower Training (SMTP 2026) - Cybersecurity.',
+    images: [
+      '/images/education/smt.jpg'
     ]
   }
 ];
 
-
 export const caseStudies: CaseStudy[] = [
+  {
+    id: 'case-07',
+    title: 'Case Study 07: Network Forensics & Unauthenticated RCE Investigation ("Evfronet")',
+    engagement: 'TEAM',
+    category: 'Network Forensics & DFIR',
+    timeline: 'Oct 2026',
+    context: 'Digital forensics and incident response investigation of the Hacktrace "Evfronet" challenge capture (network29.pcap, 17,508 packets over 908.7 seconds) using Wireshark, uncovering an Apache/PHP server compromise resulting in unauthenticated Remote Code Execution (RCE), a Python reverse shell C2, and anomalous lateral SSH activity.',
+    steps: [
+      {
+        title: 'Step 1: Capture Triage & Host Attribution',
+        description: 'Audited capture metadata (capinfos), protocol hierarchy, and DHCP/mDNS/HTTP traffic in Wireshark to attribute attacker nodes (10.251.96.4, hostname kali, and secondary NIC 172.20.10.5) alongside target hosts (10.251.96.5 bob-appserver and 172.20.10.2).'
+      },
+      {
+        title: 'Step 2: Reconnaissance & SQLi Probing Reconstruction',
+        description: 'Traced a full TCP SYN port scan (ports 1–1024), automated gobuster/3.0.1 directory brute-forcing (4,615 requests revealing /info.php, /server-status, and /uploads), and sqlmap/1.4.7 injection probing (150+ payloads) exposing database credentials via verbose error messages.'
+      },
+      {
+        title: 'Step 3: Web Shell & Reverse Shell Stream Inspection',
+        description: 'Reassembled TCP streams (follow tcp,ascii) to confirm unrestricted file upload exploitation at upload.php deploying the dbfunctions.php PHP web shell, followed by a ~201-second interactive Python reverse shell C2 session over 4422/tcp.'
+      },
+      {
+        title: 'Step 4: MITRE ATT&CK Mapping & Detection Gap Report',
+        description: 'Cataloged network, HTTP, and payload IoCs, mapped observed techniques to MITRE ATT&CK for Enterprise (T1595.002, T1083, T1190, T1059.004/T1059.006, T1505.003, T1095, T1021.004), identified end-to-end detection gaps, and co-authored a 27-page Incident Response Report with tiered mitigation roadmaps (0–48h, 1–4w, 1–6m).'
+      }
+    ]
+  },
   {
     id: 'case-01',
     title: 'Case Study 01: Multi-Column Database Schema Mapping & Exploitation',

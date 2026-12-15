@@ -9,20 +9,22 @@ interface NavbarProps {
 
 const NAV_ITEMS = [
   { label: 'Home', index: 0 },
-  { label: 'Projects', index: 1 },
-  { label: 'Skills', index: 2 },
-  { label: 'Experience', index: 3 },
+  { label: 'Experience', index: 1 },
+  { label: 'Projects', index: 2 },
+  { label: 'Skills', index: 3 },
   { label: 'Education', index: 4 },
-  { label: 'Contact', index: 5 },
+  { label: 'Leadership', index: 5 },
+  { label: 'Contact', index: 6 },
 ];
 
 const DOT_ITEMS = [
   { label: '01 HOME', desc: 'Secure Welcome', index: 0 },
-  { label: '02 LABS', desc: 'Projects Portfolio', index: 1 },
-  { label: '03 SKILLS', desc: 'Core Capabilities', index: 2 },
-  { label: '04 LEADERSHIP', desc: 'Experience & Leadership', index: 3 },
+  { label: '02 EXPERIENCE', desc: 'Professional Timeline', index: 1 },
+  { label: '03 LABS', desc: 'Projects Portfolio', index: 2 },
+  { label: '04 SKILLS', desc: 'Core Capabilities', index: 3 },
   { label: '05 EDUCATION', desc: 'Academic Vault', index: 4 },
-  { label: '06 CONNECT', desc: 'Secure Contact', index: 5 },
+  { label: '06 LEADERSHIP', desc: 'Leadership Activities', index: 5 },
+  { label: '07 CONNECT', desc: 'Secure Contact', index: 6 },
 ];
 
 export default function Navbar({ activeSection, onNavigate }: NavbarProps) {

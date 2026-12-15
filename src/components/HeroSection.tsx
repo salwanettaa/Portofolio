@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowDown, Shield, Sparkles } from 'lucide-react';
+import { ArrowDown, Shield } from 'lucide-react';
 
 interface HeroSectionProps {
   onNavigate: (index: number) => void;
@@ -101,7 +101,7 @@ A full-stack developer dedicated to building secure and resilient digital system
             onClick={() => onNavigate(1)} 
             className="flex items-center gap-1 hover:text-white transition-colors py-1 cursor-pointer font-black text-yellow-400"
           >
-            <span>NEXT (PROJECTS)</span>
+            <span>NEXT (EXPERIENCE)</span>
             <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
           </button>
         </div>
